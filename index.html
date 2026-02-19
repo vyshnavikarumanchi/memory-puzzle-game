@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memory Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="centerBox">
+    <img src="https://cdn-icons-png.flaticon.com/512/2721/2721297.png" width="80">
+    <h1>🧠 Memory Puzzle Challenge</h1>
+
+    <input type="text" id="name" placeholder="Enter Your Name"><br><br>
+
+    <select id="gender">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+    </select><br><br>
+
+    <button onclick="startGame()">Enter Game</button>
+</div>
+
+<!-- MODE PAGE -->
+<div id="modePage" class="centerBox" style="display:none;">
+    <h2>🎯 Game Instructions</h2>
+    <p>
+        • Click two cards to find matching pairs.<br>
+        • Correct match → +10 points.<br>
+        • Wrong match → -1 life.<br>
+        • Complete all pairs before time ends.<br>
+        • Game ends when lives = 0 or time = 0.
+    </p>
+    <hr>
+    <h3>Select Mode</h3>
+    <button onclick="setMode('Easy')">Easy</button>
+    <button onclick="setMode('Medium')">Medium</button>
+    <button onclick="setMode('Hard')">Hard</button>
+</div>
+
+<!-- GAME PAGE -->
+<div id="gamePage" class="centerBox" style="display:none;">
+    <h2 id="welcome"></h2>
+    <h3 id="mode"></h3>
+
+    <p>⏱ Time: <span id="time">60</span></p>
+    <p>❤️ Lives: <span id="lives">5</span></p>
+    <p>⭐ Score: <span id="score">0</span></p>
+    <p>🏆 Highest Score: <span id="highScore">0</span></p>
+
+    <div id="gameBoard"></div>
+    <button onclick="restartGame()">🔄 Restart Game</button>
+
+    <p id="result"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
